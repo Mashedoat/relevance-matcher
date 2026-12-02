@@ -1,0 +1,11 @@
+id,title,business_line,products
+AP01,Lightweight gears and bearings,BL1,P101;P102
+AP02,Cable and wire insulation,BL1,P103
+AP03,3D printing powders,BL1,P104
+AP04,Scratch-resistant clear coats,BL2,P201;P202
+AP05,Easy-to-clean surfaces,BL2,P203
+AP06,Tire tread reinforcement,BL3,P301
+AP07,Battery separator coatings,BL3,P302
+AP08,Silicone rubber reinforcement,BL3,P303
+AP09,Gearbox oils,BL4,P401
+AP10,Low-temperature greases,BL4,P402

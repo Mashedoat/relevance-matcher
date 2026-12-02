@@ -1,0 +1,13 @@
+id,name,business_line,cluster
+P101,Glass-fibre polyamide compound,BL1,C1
+P102,Low-friction PEEK grade,BL1,C1
+P103,Flexible polyamide elastomer,BL1,C2
+P104,Polyamide printing powder,BL1,C3
+P201,Polysiloxane slip additive,BL2,C4
+P202,Nano-silica dispersion for clear coats,BL2,C4
+P203,Fluorine-free easy-clean additive,BL2,C4
+P301,Highly dispersible precipitated silica,BL3,C5
+P302,Fumed alumina dispersion,BL3,C6
+P303,Fumed silica for silicone rubber,BL3,C5
+P401,Viscosity index improver,BL4,C7
+P402,Low-temperature grease thickener,BL4,C7

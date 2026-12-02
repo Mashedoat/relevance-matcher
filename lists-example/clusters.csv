@@ -1,0 +1,8 @@
+id,name,business_line,tags
+C1,Polymers for sliding and load,BL1,T01;T02;T03
+C2,Polymers that bend,BL1,T04;T05
+C3,Printable polymers,BL1,T03;T06
+C4,Surface protection,BL2,T07;T08
+C5,Rubber reinforcement,BL3,T09;T10
+C6,Heat-stable coatings,BL3,T12
+C7,Lubrication,BL4,T02;T11
