@@ -73,6 +73,6 @@ examples/humanoid-robots.md   a worked reading
 
 ## Status
 
-Version 0.1. The company and products in the example are made up; any resemblance to a real catalogue is coincidence. The method comes from a working prototype described at [time-return.bid/matcher](https://time-return.bid/matcher/).
+Version 0.2. The company and products in the example are made up; any resemblance to a real catalogue is coincidence. The method comes from a working prototype described at [time-return.bid/matcher](https://time-return.bid/matcher/).
 
 MIT licence.

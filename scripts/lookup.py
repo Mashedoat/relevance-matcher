@@ -24,7 +24,7 @@ FILES = {
 
 
 def load(folder):
-    data = {}
+    data = {"_ids": []}
     for key, (name, columns) in FILES.items():
         path = Path(folder) / name
         if not path.exists():
@@ -35,7 +35,16 @@ def load(folder):
         missing = [c for c in columns if rows and c not in rows[0]]
         if missing:
             sys.exit(f"{name}: missing column(s) {', '.join(missing)}")
-        data[key] = {r["id"].strip(): r for r in rows}
+        # a repeated id would silently overwrite the earlier row below, so remember it for check
+        seen = set()
+        for n, r in enumerate(rows, start=2):
+            rid = r["id"].strip()
+            if not rid:
+                data["_ids"].append(f"{name} line {n} has an empty id")
+            elif rid in seen:
+                data["_ids"].append(f"{name} line {n} repeats id {rid}")
+            seen.add(rid)
+        data[key] = {r["id"].strip(): r for r in rows if r["id"].strip()}
     return data
 
 
@@ -52,21 +61,28 @@ def need(data, *keys):
 def cmd_check(data):
     for key, (name, _) in FILES.items():
         print(f"{name}: {'missing' if data[key] is None else str(len(data[key])) + ' rows'}")
-    problems = []
+    problems = list(data["_ids"])
     lines = data["lines"] or {}
     if data["pages"] and data["products"]:
         for p in data["pages"].values():
             for pid in split(p["products"]):
                 if pid not in data["products"]:
                     problems.append(f"page {p['id']} names unknown product {pid}")
+                elif data["products"][pid]["business_line"].strip() != p["business_line"].strip():
+                    problems.append(f"page {p['id']} is in {p['business_line'].strip()} but its product {pid} "
+                                    f"is in {data['products'][pid]['business_line'].strip()}")
     for key in ("pages", "products", "clusters"):
         for r in (data[key] or {}).values():
             if lines and r["business_line"].strip() not in lines:
                 problems.append(f"{FILES[key][0]} {r['id']} names unknown business line {r['business_line']}")
     if data["products"] and data["clusters"]:
         for r in data["products"].values():
-            if r["cluster"].strip() and r["cluster"].strip() not in data["clusters"]:
+            cluster = data["clusters"].get(r["cluster"].strip())
+            if r["cluster"].strip() and cluster is None:
                 problems.append(f"product {r['id']} names unknown cluster {r['cluster']}")
+            elif cluster and cluster["business_line"].strip() != r["business_line"].strip():
+                problems.append(f"product {r['id']} is in {r['business_line'].strip()} but its cluster "
+                                f"{cluster['id']} is in {cluster['business_line'].strip()}")
     if data["clusters"] and data["tags"]:
         for c in data["clusters"].values():
             for t in split(c["tags"]):
@@ -122,6 +138,8 @@ def cmd_clusters(data, line, tags):
         labelled = [f"{t} {data['tags'][t]['name']} ({data['tags'][t]['scarcity'].strip()})" for t in matched]
         print(f"{c['id']} {c['name']}: " + "; ".join(labelled) + " | products: " + ", ".join(products))
     print(f"clusters hit in {line}: {hit} of {len(in_line)}")
+    if len(in_line) < 3:
+        print("note: fewer than 3 clusters in this line, so the share hit says nothing about breadth")
     used = {t for c in in_line for t in split(c["tags"])}
     unserved = [t for t in tags if t not in used]
     print("tags asked for that no cluster in this line carries:", ", ".join(unserved) if unserved else "none")

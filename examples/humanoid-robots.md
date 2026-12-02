@@ -71,7 +71,7 @@ matched tags marked commodity: T02, T05, T06
 matched tags marked unknown: none
 ```
 
-Breadth: BL1 serves 3 of 5 parts, which is under the default of 4 of 5. But 3 of its 3 clusters were hit, which is over two thirds. That makes it **broad**.
+Breadth: BL1 serves 3 of 5 parts, which is under the default of 4 of 5, so it is not broad across the field. But 3 of its 3 clusters were hit, which is over two thirds, and three clusters are enough to judge. That makes it **broad across the catalogue**: nearly everything BL1 makes matched some tag, so the tags did not single anything out.
 
 ## The reading
 
@@ -89,14 +89,16 @@ Input read as: field. Other readings: none likely.
 
 ## Broad view
 Band 1, backed by the company's pages
-- BL1 Engineering Polymers as customer -> part 1: AP01 Lightweight gears and bearings (P101, P102)
-- BL1 Engineering Polymers as customer -> part 2: AP03 3D printing powders (P104)
-- BL1 Engineering Polymers as customer -> part 3: AP02 Cable and wire insulation (P103)
-- BL3 Silica and Fillers as customer -> part 4: AP08 Silicone rubber reinforcement (P303)
-- BL2 Coating Additives as customer -> part 4: AP05 Easy-to-clean surfaces (P203)
-- BL4 Lubricant Additives as customer -> part 5: AP09 Gearbox oils (P401), AP10 Low-temperature greases (P402)
+- BL1 Engineering Polymers, supplier to the field -> part 1: AP01 Lightweight gears and bearings (P101, P102)
+- BL1 Engineering Polymers, supplier to the field -> part 2: AP03 3D printing powders (P104)
+- BL1 Engineering Polymers, supplier to the field -> part 3: AP02 Cable and wire insulation (P103)
+- BL3 Silica and Fillers, supplier to the field -> part 4: AP08 Silicone rubber reinforcement (P303)
+  covers "does not tear", not "wipes clean"
+- BL2 Coating Additives, supplier to the field -> part 4: AP05 Easy-to-clean surfaces (P203)
+  covers "wipes clean", not "does not tear"
+- BL4 Lubricant Additives, supplier to the field -> part 5: AP09 Gearbox oils (P401), AP10 Low-temperature greases (P402)
 Band 2, not backed, kept
-- BL3 Silica and Fillers as customer -> part 1: silica can reinforce polymer gears, but no BL3 page in the lists is about engineering plastics.
+- BL3 Silica and Fillers, supplier to the field -> part 1: silica can reinforce polymer gears, but no BL3 page in the lists is about engineering plastics.
 
 ## Deep view: BL1 Engineering Polymers
 Properties called for: T01 Low friction without lubricant, T02 Wear resistance, T03 High stiffness at low weight, T04 Survives repeated bending, T05 Electrical insulation, T06 Free-form shapes. Called for but carried by no BL1 cluster: T08, T09, T10, T11.
@@ -104,14 +106,15 @@ Clusters hit: 3 of 3: C1 Polymers for sliding and load (T01, T02, T03), C2 Polym
 Differentiated: T01, T03, T04. Commodity: T02, T05, T06. Unknown: none.
 
 ## Breadth
-Broad: 3 of 5 parts served, 3 of 3 clusters hit.
-Narrowest claim worth checking: part 1, joint gears and bearings. It is the only part where two properties the company marks as differentiated (T01 and T03) meet in one cluster (C1).
+Broad across the catalogue: 3 of 5 parts served, 3 of 3 clusters hit.
+Narrowest claim worth checking: part 1, joint gears and bearings. It is the only part where two properties the company marks as differentiated (T01 and T03) meet in one cluster (C1, which contains P101 and P102).
 
 ## What this evidence cannot show
 - The pages say these products are sold for gears, cables and printing. They do not say any of them has been tested in a robot joint.
 - Nothing here speaks to volumes. A humanoid robot uses grams of these materials, and the lists have no market sizes.
 - The five parts are the model's own breakdown. A robot maker might name different ones, for example the battery.
 - BL1 matched on every cluster. That says the line is general-purpose more than it says humanoid robots are special to it.
+- T08, T09, T10 and T11 are carried by no BL1 cluster, so parts 4 and 5 were not examined in the deep view at all.
 
 ## Questions for a person
 - For the BL1 expert: have P101 or P102 been qualified in any small, high-cycle gearbox? That is the closest existing use to a robot joint.

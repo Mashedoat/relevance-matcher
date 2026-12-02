@@ -40,7 +40,14 @@ Break the input into 3 to 5 parts or process steps. For each, write the requirem
 ### Broad view: all business lines
 
 **Q3. Which business lines could serve it?** *(judgement, from the list)*
-For each part, name the business lines from `business_lines.csv` that could plausibly serve it, and in what role: the field's players would be the line's **customer**, **supplier**, **competitor** or **target**. Then pick application pages from `application_pages.csv` whose titles fit the part's requirement. Pick by id. You may pick none.
+For each part, name the business lines from `business_lines.csv` that could plausibly serve it, and the line's role. Write the role from the line's side, so it cannot be read backwards:
+
+- **supplier to the field**: the field's players would buy from the line
+- **customer of the field**: the line would buy from them
+- **competitor**: they sell against the line
+- **target**: they are someone the line might partner with or acquire
+
+Then pick application pages from `application_pages.csv` whose titles fit the part's requirement. Pick by id. You may pick none.
 
 Then look up what those pages carry *(lookup)*:
 
@@ -53,6 +60,8 @@ A link is one business line serving one part.
 - **Band 1**: at least one picked page from that line fits the part. Cite the page and its products.
 - **Band 2**: you believe the line could serve the part, but no page in the list supports it. Keep the link, mark it unbacked, and give your reason in one sentence.
 
+A page fits when its title names the part's use or one of the properties the part needs. One property out of several is enough for Band 1, but then say which property the page covers and which it leaves open. A fit is not a qualification: a page on silicone rubber reinforcement backs "reinforces rubber", not "works in a coolant hose".
+
 Band 2 is not a failure. It is where the catalogue and your judgement disagree, which is often the most interesting line of the reading. Never delete it, and never promote it.
 
 ### Deep view: one business line
@@ -60,7 +69,9 @@ Band 2 is not a failure. It is where the catalogue and your judgement disagree, 
 Do this for the line with the most Band 1 links, or the line the user names.
 
 **Q5. Which properties does the input call for?** *(judgement, from the list)*
-Translate the Q2 requirements into tag ids from `attribute_tags.csv`. Only ids that exist. If a requirement has no tag, say so; that gap is information.
+Translate the Q2 requirements into tag ids from `attribute_tags.csv`. Only ids that exist. If a requirement has no tag, say so and do not stretch a nearby tag to cover it; that gap is information, and the requirement was simply not checked.
+
+Tags belong to clusters, not to single products. Write "C1 carries T01 and T03 and contains P101, P102". Do not say which product has which property; the lists do not tell you.
 
 Then look up which capability clusters carry those tags *(lookup)*:
 
@@ -72,15 +83,21 @@ python scripts/lookup.py --lists <folder> clusters --line BL1 T01 T03 ...
 Read the `scarcity` column for each matched tag. Report which matched properties the company marks as differentiated and which as commodity. If the column says `unknown`, report unknown. Do not rate scarcity yourself.
 
 **Q7. Broad or focused?** *(lookup, then one sentence of judgement)*
-Count two things: how many of the Q2 parts have a Band 1 link to this line, and how many of the line's clusters were hit.
+Count two things and keep them apart, because they measure different things:
 
-- **Broad**: the line serves most of the parts (default: 4 of 5, or all of fewer), **or** most of its clusters were hit (default: more than two thirds).
-- **Focused**: otherwise.
+- **Field coverage**: how many of the Q2 parts have a Band 1 link to this line.
+- **Catalogue coverage**: how many of the line's clusters were hit.
 
-A broad match is a weak signal, because a line that matches everything distinguishes nothing. Report it as broad. Then name the single narrowest claim you would still stand behind: usually the part where the most differentiated properties coincide. The thresholds are defaults; if the user gives others, use theirs and say so.
+Then label the match:
+
+- **Broad across the field**: the line serves most of the parts (default: 4 of 5, or all of fewer).
+- **Broad across the catalogue**: most of the line's clusters were hit (default: more than two thirds). Use this only when the line has at least 3 clusters. With one or two, the share says nothing; write "too few clusters to judge".
+- **Focused**: neither. Both broad labels can hold at once.
+
+Broad says how little the match discriminates. It does not say how much the field matters to the line. A line whose every cluster is hit is general-purpose, and that is a fact about the line more than about the field. So a broad match is a weak signal: report it with its label and both counts, and never write "broadly relevant". Then name the single narrowest claim you would still stand behind: usually the part where the most differentiated properties coincide. The thresholds are defaults; if the user gives others, use theirs and say so.
 
 **Q8. What can this evidence not show?** *(judgement)*
-Write this into the reading, specific to this run. Usual items: application pages show what is marketed, not what has been qualified for this use; nothing here speaks to volume, price or timing; the part breakdown in Q2 is your own and may be wrong; a product missing from the list does not mean the company cannot make it.
+Write this into the reading, specific to this run. Usual items: application pages show what is marketed, not what has been qualified for this use; nothing here speaks to volume, price or timing; the part breakdown in Q2 is your own and may be wrong, and another reading of the input from Q1 would give different parts; requirements with no tag were not checked at all; a product missing from the list does not mean the company cannot make it.
 
 ## The reading
 
@@ -97,9 +114,10 @@ Input read as: <field | part | company | material>. Other readings: <...>.
 
 ## Broad view
 Band 1, backed by the company's pages
-- <BLx name> as <role> -> part <n>: <APxx title> (<products>)
+- <BLx name>, <role> -> part <n>: <APxx title> (<products>)
+  (if the page covers only part of the requirement, add: covers <...>, not <...>)
 Band 2, not backed, kept
-- <BLx name> as <role> -> part <n>: <one-sentence reason>
+- <BLx name>, <role> -> part <n>: <one-sentence reason>
 
 ## Deep view: <BLx name>
 Properties called for: <Txx name, ...>. No tag for: <...>.
@@ -107,7 +125,7 @@ Clusters hit: <n of m>: <Cx name (tags)> ...
 Differentiated: <...>. Commodity: <...>. Unknown: <...>.
 
 ## Breadth
-<Broad | Focused>: <a> of <b> parts served, <n> of <m> clusters hit.
+<Broad across the field | Broad across the catalogue | both | Focused>: <a> of <b> parts served, <n> of <m> clusters hit.
 Narrowest claim worth checking: <...>.
 
 ## What this evidence cannot show
@@ -124,8 +142,9 @@ End every reading with this sentence: *Model-suggested relevance is not technica
 1. **Ids come from the lists.** Every business line, page, product, cluster and tag in the reading must exist in the files. If it does not, write "not in the lists".
 2. **Lookups are lookups.** Do not answer a lookup step from memory, even when you are sure. Quote the counts the script prints.
 3. **Unbacked links stay, in Band 2.**
-4. **Broad is reported as broad.**
+4. **Broad is reported as broad**, with which kind of broad, and never as "broadly relevant".
 5. **Say what you could not do.** Missing files, missing tags and empty lookups go into the reading, not into a footnote.
+6. **Properties belong to clusters.** Do not pin a tag on a single product.
 
 ## Worked example
 
