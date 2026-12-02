@@ -1,4 +1,4 @@
-"""Deterministic lookups for the strategic-relevance-matcher skill.
+"""Deterministic lookups for the relevance-matcher skill.
 
 Everything here is a join or a count over the user's own lists. Nothing is inferred.
 Standard library only.

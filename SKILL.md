@@ -1,9 +1,9 @@
 ---
-name: strategic-relevance-matcher
+name: relevance-matcher
 description: First-pass screen of whether an emerging field, technology, part, material or start-up connects to a company's product portfolio, and where. Works only from the company's own lists (business lines, application pages, products, capability clusters, property tags) and states what the evidence cannot show. Use when someone asks "does X matter to us?", "which business line should look at this?", or wants a relevance reading for a new field or company. Not a technical qualification.
 ---
 
-# Strategic relevance matcher
+# Relevance matcher
 
 One line comes in, for example "humanoid robots". A **reading** goes out: which business lines the field could touch, backed by which of the company's own pages and products, how broad or focused the match is, and what this evidence cannot show.
 

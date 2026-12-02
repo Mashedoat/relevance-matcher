@@ -1,4 +1,4 @@
-# Strategic Relevance Matcher
+# Relevance Matcher
 
 A skill for your own AI agent. Give it an emerging field in one line, and your company's own lists. It returns a **reading**: which business lines the field could touch, which of your own pages and products back each link, how broad or focused the match is, and what the evidence cannot show.
 
@@ -40,7 +40,7 @@ You need an agent that can read files. Running Python is helpful but not require
 
 Then hand it your own lists and a field:
 
-> Use the strategic-relevance-matcher skill. My lists are in `./my-lists`. The field is "solid-state batteries".
+> Use the relevance-matcher skill. My lists are in `./my-lists`. The field is "solid-state batteries".
 
 ## Your lists
 
